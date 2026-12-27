@@ -3,7 +3,10 @@ const crypto = require('crypto');
 const path = require('path');
 const fs = require('fs');
 
-const dbPath = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'ny_gaming.db');
+const defaultDbPath = process.env.VERCEL
+  ? path.join('/tmp', 'ny_gaming.db')
+  : path.join(__dirname, '..', 'data', 'ny_gaming.db');
+const dbPath = process.env.DB_PATH || defaultDbPath;
 fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 
 const db = new Database(dbPath);
