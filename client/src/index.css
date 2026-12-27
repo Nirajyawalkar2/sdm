@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.6);
+}
+
+/* 4D Holographic Sheen & Aurora Motion for Buttons, Tabs & Cards */
+@keyframes sheen4d {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes aurora4d {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(30px, -25px, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-20px, 20px, 0) scale(0.95);
+  }
+}
+
+@keyframes cyberScan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dark .bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.09) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.animate-orb-slow {
+  animation: floatOrb 12s ease-in-out infinite;
+}
+
+.animate-orb-reverse {
+  animation: floatOrb 15s ease-in-out infinite reverse;
+}
+
+.btn-4d::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.38),
+    rgba(34, 211, 238, 0.25),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-4d:hover::after {
+  animation: sheen4d 0.75s ease-out forwards;
+}
+
+.card-futuristic {
+  transform-style: preserve-3d;
+  perspective: 1100px;
+  position: relative;
+}
+
+.card-futuristic::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0), rgba(6, 182, 212, 0.6), rgba(139, 92, 246, 0.6), rgba(6, 182, 212, 0));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.card-futuristic:hover::before {
+  opacity: 1;
+}
+
+.card-scanline {
+  position: absolute;
+  inset: 0;
+  height: 28%;
+  background: linear-gradient(to bottom, transparent, rgba(34, 211, 238, 0.22), transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.group:hover .card-scanline {
+  animation: cyberScan 1.1s ease-in-out forwards;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.aurora-4d {
+  background-size: 200% 200%;
+  animation: aurora4d 5s ease infinite;
+}

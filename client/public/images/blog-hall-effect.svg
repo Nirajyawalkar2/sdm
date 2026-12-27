@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#17153B"/>
+    </linearGradient>
+    <linearGradient id="mag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg2)"/>
+  <g opacity="0.12" stroke="#A78BFA" stroke-width="1">
+    <path d="M0 105H1200M0 210H1200M0 315H1200M0 420H1200M0 525H1200"/>
+    <path d="M200 0V630M400 0V630M600 0V630M800 0V630M1000 0V630"/>
+  </g>
+  <!-- Magnetic flux rings -->
+  <ellipse cx="600" cy="330" rx="340" ry="150" stroke="#06B6D4" stroke-width="2" stroke-dasharray="10 8" opacity="0.5"/>
+  <ellipse cx="600" cy="330" rx="250" ry="105" stroke="#8B5CF6" stroke-width="2.5" opacity="0.7"/>
+  <ellipse cx="600" cy="330" rx="160" ry="65" stroke="#F43F5E" stroke-width="3" opacity="0.85"/>
+  <!-- Keycap & Hall Switch cross-section -->
+  <g transform="translate(460 110)">
+    <rect x="30" y="0" width="220" height="75" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-width="3"/>
+    <rect x="118" y="75" width="44" height="90" rx="6" fill="#334155" stroke="#94A3B8" stroke-width="2"/>
+    <!-- Neodymium magnet -->
+    <rect x="110" y="165" width="60" height="44" rx="6" fill="url(#mag)"/>
+    <text x="140" y="193" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">N / S</text>
+    <!-- PCB & Hall Sensor -->
+    <rect x="0" y="265" width="280" height="24" rx="6" fill="#0F172A" stroke="#06B6D4" stroke-width="2"/>
+    <rect x="115" y="245" width="50" height="20" rx="4" fill="#22D3EE"/>
+  </g>
+  <rect x="80" y="70" width="280" height="44" rx="22" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="220" y="98" fill="#C4B5FD" font-family="monospace" font-size="18" font-weight="bold" text-anchor="middle">0.1mm RAPID TRIGGER</text>
+  <text x="80" y="545" fill="#94A3B8" font-family="monospace" font-size="20">HALL-EFFECT ANALOG FLUX // ZERO DEBOUNCE</text>
+</svg>
